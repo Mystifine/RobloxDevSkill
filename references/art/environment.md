@@ -8,6 +8,7 @@ The mood of a place: maps built per [modeling.md](modeling.md) get their look he
 - **Time and sun:** `ClockTime` (or `TimeOfDay`) and `GeographicLatitude`; `Brightness` and `ExposureCompensation`.
 - **Fill and reflections:** `Ambient` (areas the sky cannot reach) and `OutdoorAmbient`; `EnvironmentDiffuseScale` and `EnvironmentSpecularScale` (how much the sky lights and reflects on surfaces: PBR materials look flat at 0).
 - **Shadows:** `GlobalShadows`, `ShadowSoftness`. Every `PointLight`, `SpotLight` or `SurfaceLight` with `Shadows` on costs on phones: keep shadow casters few and ranges short, and give decorative glows no shadows.
+- **A light's `Range` stops at 120 studs,** with no error: `PointLight`, `SpotLight` and `SurfaceLight` set to 1000 each read back 120. Light a larger space with more sources, or with the sun and `Ambient`.
 - **A roofed set:** with the sun blocked and Bloom on, `PointLight`s at brightness 2.2 to 5 blew pale bodies to white, and 0.5 to 1 read correctly. Scaled up, `Wood`'s grain became stripes across a mesh, where `SmoothPlastic` read as a clean dark silhouette.
 - **A glint across flat SmoothPlastic under a low sun** (about 17 degrees up): a `SurfaceAppearance` with a white `RoughnessMap` (fully rough) removed it, where `EnvironmentSpecularScale` 0, SunRays off and a SurfaceAppearance with no roughness map left it. On a floor seen at grazing angles, `Fabric` removed the wide pale glare a dark `SmoothPlastic` mesh showed.
 

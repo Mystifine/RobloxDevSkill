@@ -110,7 +110,7 @@ Depth is how many kinds of meaningful decisions and skills open up over time, no
 - **Prestige** unlocks when a run slows past the session target. The climb after it is clearly faster (2-3x or more). It grants a permanent bonus *and* something new (a zone, a mechanic, a cosmetic), shows a preview ("Rebirth for x2.5: back to Zone 3 in about 6 min"), and pays a diminishing function of the run (square root or log of lifetime earnings) so that timing it is a decision.
 - **Endgame at launch:** an endless mode (infinite floors, waves or tiers), rare variants to complete, weekly-reset boards newcomers can win, mastery cosmetics, trading. Everything that ends hands over to a track that does not.
 - **Catch-up:** friend boosts and new-player multipliers let a late friend play beside a veteran.
-- **Numbers and saves.** Luau numbers are doubles: integers are exact up to 2^53 (about 9.0e15) and overflow to inf past about 1.8e308. Plan the top of the curve now: past 9e15 exact counts break (display is fine); past 1e308 use a mantissa-exponent number from day one. Never save NaN or inf. Save shapes change only through the project's schema and migrations ([coding.md](../code/coding.md)).
+- **Numbers and saves.** Luau numbers are doubles: integers are exact up to 2^53 (about 9.0e15) and overflow to inf past about 1.8e308. Plan the top of the curve now: past 9e15 exact counts break (display is fine); past 1e308 use a mantissa-exponent number from day one. Abbreviating, choose the suffix from the rounded value: picked from the raw one, 999,950 to one decimal shows "1000.0K". Never save NaN or inf. Save shapes change only through the project's schema and migrations ([data.md](../code/data.md)).
 
 ## Engagement and retention
 
@@ -131,7 +131,7 @@ Roblox's Recommended for You weighs most the play-through rate (plays per impres
 - **Visible status:** others see progress in the shared space: base, crew, auras, titles, rare-pull banners.
 - **A shared moment each session:** a world boss, a server-wide event, an announcement everyone benefits from.
 - **Choose interactions deliberately:** parallel play, co-op, helping, trading, competition, conflict. Conflict (stealing, raiding, PvP) drives engagement but needs protection windows and limited, recoverable losses, and is opt-in where the audience is young.
-- **Works without chat:** many players can't text-chat, so social systems need pings, emotes, quick chat and trade windows. Text players write for others (names, signs) goes through `TextService` filtering.
+- **Works without chat:** many players can't text-chat, so social systems need pings, emotes, quick chat and trade windows. Text players write for others (names, signs) goes through `TextService` filtering and is limited to one submission a minute per player; any text that lets players answer each other within 60 seconds counts as chat and must use `TextChatService`, or the game risks being taken down ([chat guidelines](https://create.roblox.com/docs/chat/guidelines)).
 - **Server size:** plot games have one plot per player slot (6-12 is typical; hubs 20-50). Decide whether server hopping is embraced (server events) or neutralized (personal RNG).
 
 ## Roblox realities
@@ -139,6 +139,7 @@ Roblox's Recommended for You weighs most the play-through rate (plays per impres
 - **Phone first:** touch, small screens, low-end hardware, short sessions on the go; then gamepad and desktop ([ui.md](../ui/ui.md)).
 - **Wide ages, many young players:** play needs no reading; icons, numbers and color carry meaning; text is short and translatable. Characters follow [characters.md](../safety/characters.md).
 - **Within the maturity label:** design to the label the project declares (Minimal when unknown; only Minimal and Mild reach Roblox Kids). Hits, defeats, monsters and horror default to the stylized effects in [no-gore.md](../safety/no-gore.md), and every new asset passes its upload rules; action, scares and Halloween stay.
+- **Reaching players under 16 is earned, not automatic** ([Kids and Select](https://create.roblox.com/docs/production/publishing/kids-and-select)): a verified creator account with 2-Step Verification, the maturity questionnaire answered (an unrated game reaches 16+ only), a refundable per-game fee or two months of Plus or Premium, and an evaluation of 100 unique plays by highly engaged age-checked 16+ players within 60 days (a 50,000 Robux expedited review exists for timed launches). Plan a young-audience launch with a 16+ period first.
 - **No pause, transient servers:** players drop in and out at any moment; progress persists per player.
 - **Fast exits:** a slow load or an empty first minute is a bounce. Unit counts, effects and plot sizes in the design must fit a low-end phone.
 - **Never:** gambling, off-platform trades, unfiltered player text.

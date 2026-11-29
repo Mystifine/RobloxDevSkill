@@ -41,9 +41,11 @@ project/
 ├── rokit.toml                     # Pinned CLI tools
 ├── selene.toml                    # Luau lint configuration
 ├── wally.toml / wally.lock        # Dependency manifest / generated lockfile
+├── .gitattributes                 # `* text=auto eol=lf`: the same line endings on every machine
 └── README.md, .gitignore
 ```
 
+- `.gitattributes`: with `core.autocrlf=true` (Git for Windows can set it in its system config) a checkout writes CRLF, so one commit has different bytes on different machines and source lengths and hashes stop agreeing; `* text=auto eol=lf` checks out LF whatever that setting says.
 - `src/`: only authored files Rojo intentionally maps into Roblox. Never edit installed packages or Studio-managed content as source.
 - `assets/`: editable sources, exports, manifests and import helpers. Declare ownership in `default.project.json`; don't represent Studio-authored content as if Rojo can recreate it.
 - `Packages/`, `ServerPackages/`: generated from `wally.toml`/`wally.lock`; change the manifest and run `wally install`.
@@ -67,7 +69,7 @@ project/
 | `Packages/` | `ReplicatedStorage.Packages` | Wally shared dependencies |
 | `ServerPackages/` | `ServerScriptService.ServerPackages` | Wally server dependencies |
 
-Declare important service classes and Studio-preserved roots explicitly. Use `$ignoreUnknownInstances` only for subtrees Studio owns, never to hide missing mappings, and record the exceptions in `AGENTS.md`. Keep server-only modules, save data, secrets and authoritative logic out of `ReplicatedStorage`: everything replicated is visible and untrusted, whatever its folder name.
+Declare important service classes and Studio-preserved roots explicitly. Use `$ignoreUnknownInstances` only for subtrees Studio owns, never to hide missing mappings, and record the exceptions in `AGENTS.md`. Once the game's place ids are known, list them in the project file's `servePlaceIds` (top level): live sync then connects only to those places, not to whichever place happens to be open ([Rojo with Studio](https://create.roblox.com/docs/projects/rojo)). Keep server-only modules, save data, secrets and authoritative logic out of `ReplicatedStorage`: everything replicated is visible and untrusted, whatever its folder name.
 
 ## Source architecture
 

@@ -1,6 +1,6 @@
 # UI
 
-Everything here applies to **ScreenGui, BillboardGui and SurfaceGui** alike. Add only what the task needs: [topbar.md](topbar.md) for a control in Roblox's top bar; [icons.md](icons.md) for any icon or image; [lists.md](lists.md) for scrolling lists, grids, tab strips and drop-downs; [windows.md](windows.md) for windows, modals and sheets; [surface.md](surface.md) for fades, gloss, shine and sunbursts; [runtime.md](runtime.md) for live-data UI, layout schedulers, frames moved every frame, performance and world-space GUIs; [hud.md](hud.md) for gains, stat readouts, notifications and calls to act; [controls.md](controls.md) for attack and skill controls on touch, mouse and gamepad.
+Everything here applies to **ScreenGui, BillboardGui and SurfaceGui** alike. Add only what the task needs: [topbar.md](topbar.md) for a control in Roblox's top bar; [icons.md](icons.md) for any icon or image; [lists.md](lists.md) for scrolling lists, grids, tab strips and drop-downs; [windows.md](windows.md) for windows, modals and sheets; [surface.md](surface.md) for fades, gloss, shine and sunbursts; [runtime.md](runtime.md) for live-data UI, layout schedulers, frames moved every frame, performance and world-space GUIs; [hud.md](hud.md) for gains, stat readouts, notifications and calls to act; [controls.md](controls.md) for attack and skill controls on touch, mouse and gamepad; [input.md](../code/input.md) for binding keys and gamepad buttons and freezing input.
 
 ## Workflow
 

@@ -16,6 +16,10 @@ On-screen attack and skill controls for touch, mouse and keyboard, and gamepad, 
 ## Mouse and keyboard
 - **Skills are rounded-square tiles with a key badge and the skill's name** *(default)*, not circles: an owner sent back circular skill icons on PC for tiles like their reference's, coloured, the key on a badge in a corner and the name across the foot. Touch keeps its round buttons on the ring.
 
+## Which device, and bindings
+- **Pick the control set from `UserInputService.PreferredInput`** (`KeyboardAndMouse`, `Gamepad`, `Touch`, `MicroGamepad`), and update when it changes: `TouchEnabled` and `GamepadEnabled` only say what the device can do, and a touch device with a keyboard or pad attached should switch.
+- **Binding, freezing and testing input,** and the newer Input Action System: [input.md](../code/input.md).
+
 ## Gamepad
 - **Keep the game's bindings off the platform's buttons:** A jumps, X triggers `ProximityPrompt`s and Start opens Roblox's menu. One layout put the attack and skills on RT, LB, RB and B, with Select moving into the HUD's menu, and drew each button from the platform's own picture (`UserInputService:GetImageForKeyCode`).
 - **Switch off the engine's auto-select before binding Select to a HUD menu:** a `ContextActionService` binding on `ButtonSelect` that selects the left menu left the selection on the top bar's first button, since `GuiService.AutoSelectGuiEnabled` (on by default) acted first. With it off and the binding at high priority, Select put the selection on the menu's first tile. Bumpers can be sent through the keyboard tool ([play-input.md](../code/play-input.md), Gamepad): LB cast the bound skill (the stat it pays rose from 0 to 2).

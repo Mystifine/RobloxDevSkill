@@ -18,7 +18,7 @@ Stylized effects are the default: they keep the label low, read on phones, and c
 | Hurt characters in art | dust, soot, torn clothes, a plaster or a clean bandage, a sweat drop, swirl eyes |
 | Sounds | thuds, whooshes, pops, cracks of stone or armor, cartoon boings |
 
-The white flash: a `Highlight` (white fill fading out) or a quick tint of the target's parts. A client draws at most 31 Highlights at once, so in crowded fights reuse one per target or tint instead.
+The white flash: a `Highlight` (white fill fading out) or a quick tint of the target's parts. Only 255 draw at once, and parked or disabled ones count ([character-fx.md](../art/character-fx.md)), so in crowded fights reuse one per target or tint instead.
 
 Always fine, so never strip it to play safe:
 - action and death as game states: weapons, knockouts, eliminations, respawn, and the words kill, die, dead and defeat;

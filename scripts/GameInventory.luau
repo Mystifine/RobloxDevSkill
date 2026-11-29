@@ -137,7 +137,7 @@ function Inventory.scripts(list: { Instance }?): { Entry }
 			DataStores = calls(source, { "GetDataStore", "GetOrderedDataStore", "GetGlobalDataStore", "GetProfileStore", "ProfileStore%.New", "%f[%w_]DataStore2", "%f[%w_]DataStore2%.Combine" }),
 			Tags = collect(source, { "GetTagged%s*%(%s*[\"']([^\"']+)", "GetInstanceAddedSignal%s*%(%s*[\"']([^\"']+)", "AddTag%s*%([^,]+,%s*[\"']([^\"']+)",
 				"HasTag%s*%([^,]+,%s*[\"']([^\"']+)", ":AddTag%s*%(%s*[\"']([^\"']+)", ":HasTag%s*%(%s*[\"']([^\"']+)" }),
-			Products = collect(source, { "(ProcessReceipt)", "Prompt%a*Purchase%s*%([^,]+,%s*(%d+)", "UserOwnsGamePassAsync%s*%([^,]+,%s*(%d+)" }),
+			Products = collect(source, { "(ProcessReceipt)", "(BindReceiptHandler)", "Prompt%a*Purchase%s*%([^,]+,%s*(%d+)", "UserOwnsGamePassAsync%s*%([^,]+,%s*(%d+)" }),
 			Attributes = collect(source, { "GetAttribute%s*%(%s*[\"']([^\"']+)", "SetAttribute%s*%(%s*[\"']([^\"']+)" }),
 		})
 	end)

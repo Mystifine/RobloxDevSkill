@@ -41,7 +41,9 @@ Read these rules, then load **only** what the route names, each file once, when 
 
 | Task | Load, under `references/` |
 |---|---|
-| Luau, modules, services, networking, security, data, optimization, tests | `code/coding.md` |
+| Luau, modules, services, networking, security, optimization, tests | `code/coding.md` |
+| Player data: DataStores, saving, session locks, resets, recovery, leaderboards | `code/coding.md`, `code/data.md` |
+| Key, gamepad and on-screen button bindings, freezing input | `code/input.md` |
 | Play tests and specs in Studio, Studio MCP calls | `code/studio-testing.md` |
 | Lag, low frame rate, hitches, profiling, script time, memory | `code/coding.md`, `code/performance.md` |
 | Physics, constraints, network ownership, NPC movement and pathfinding, bot opponents, playing animations in game | `code/gameplay.md` |

@@ -81,6 +81,7 @@ local model = Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigT
   - arms: Shoulder and Grip; legs: Foot.
 - **A generated R6 makes the Head its PrimaryPart;** set it to the root (`clean`).
 - **A recognisable R6 that keeps its Humanoid** is built from catalog parts, a classic Shirt and Pants under rigid accessories: [catalog.md](catalog.md#r6-the-common-format).
+- **R6 players disqualify a game from the U.S. 18+ DevEx rate** ([monetization.md](../design/monetization.md)): settle that before choosing an R6-only game.
 
 ## Without a Humanoid
 

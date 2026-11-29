@@ -10,7 +10,7 @@ Find where the user keeps projects: the folder holding the most Rojo projects (`
 
 1. **Create the files.** Copy the blueprint to `docs/project-structure.md` and create everything it lists:
    - `default.project.json`, `rokit.toml`, `wally.toml` (all four packages at their latest reviewed versions, never a sibling project's pin: the blueprint's Wally section), `selene.toml`;
-   - `.gitignore`, `.graphifyignore` (MysLib kept in), `.mcp.json`;
+   - `.gitignore`, `.gitattributes`, `.graphifyignore` (MysLib kept in), `.mcp.json`;
    - `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `README.md`; status docs (test results, known issues, assumptions) hold the current state, replaced rather than appended ([cleanup.md](cleanup.md#the-projects-docs));
    - the `src/` skeleton, with `Server.server.luau` and `Client.client.luau` bootstrapping in an explicit order through MysLib's `Bootstrapper`.
 2. **Run the toolchain.** `git init`, then the blueprint's commands (`rokit install`, `wally install`, `selene`, `rojo build`), and build the Graphify graph.
