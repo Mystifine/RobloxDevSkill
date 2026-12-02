@@ -75,6 +75,7 @@ Read these rules, then load **only** what the route names, each file once, when 
 | Game design: new game, redesign or audit, new gameplay system; the design plan | `design/game-design.md` |
 | Economy, pacing, odds, update cadence | `design/game-economy.md` |
 | Monetization: passes, products, prices, shop, offers, gifts | `design/monetization.md` |
+| Experience notifications: opt-in prompt, notification strings, API key and secret, sending and scheduling reminders | `design/notifications.md` |
 | Quality update from learning notes | `learning/quality-update.md` |
 
 ## Scripts
