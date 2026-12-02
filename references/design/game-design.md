@@ -99,6 +99,7 @@ Depth is how many kinds of meaningful decisions and skills open up over time, no
 
 - Each loop's reward is the next loop's input; a reward that feeds nothing is cut. Draw the stack in the plan.
 - **Three goals always in view:** one about 2 minutes away (a HUD progress bar), one for this session, one long-term (a menu away).
+- **A defeated encounter returns when the run ends, not on a timer** *(default)*: an NPC that came back 5 s after the player left was corrected to stay gone until the run's rewards are claimed, and beating a stage once unlocks its auto-defeat for good: a one-time unlock is saved, apart from the run's cleared set.
 - **Rhythm:** something notable (an unlock, an event, a big reward) every 5-10 minutes; calm stretches broken by spikes.
 
 ## Long-term progression

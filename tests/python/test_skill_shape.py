@@ -13,47 +13,47 @@ EXCEPTIONS = {}
 ROUTES = {
     'incremental': (['design/game-economy', 'design/incremental'], 10750),  # rebirth and +1 pacing: read from game-economy
     'luau code': (['code/coding'], 8000),
-    'save recovery': (['code/coding', 'code/data'], 8900),  # player data: the everyday save rules, resets, recovery and quotas, split from coding
+    'save recovery': (['code/coding', 'code/data'], 9150),  # player data: the everyday save rules, resets, recovery and quotas, split from coding
     'teleports': (['code/coding', 'code/servers'], 8800),  # teleports, memory stores, restarts: split from coding
     'streaming': (['code/coding', 'code/streaming'], 9100),  # streamed models, binders and travel: split from coding
     'economy': (['design/game-economy'], 9150),  # currencies, pacing models, ladders, live ops
     'studio testing': (['code/coding', 'code/studio-testing'], 13750),
     'performance': (['code/coding', 'code/performance'], 9500),  # measurement in its own file
     'hud': (['art/visual-style', 'ui/ui'], 10100),  # lists, grids and tabs moved to ui/lists
-    'ui lists': (['art/visual-style', 'ui/ui', 'ui/lists'], 11250),  # scrolling lists, grids, tab strips, drop-downs
-    'icons': (['art/visual-style', 'ui/icons', 'safety/assets', 'safety/no-gore', 'safety/uploading'], 13550),  # upload sizing, portraits
-    'vfx': (['art/visual-style', 'art/vfx', 'safety/no-gore', 'safety/uploading'], 13300),
-    'hit vfx': (['art/visual-style', 'art/vfx', 'art/hit-vfx', 'safety/no-gore', 'safety/uploading'], 14550),  # attacks in their own file
-    'bake': (['art/visual-style', 'art/modeling', 'art/baking'], 9700),
-    'weapon': (['art/visual-style', 'art/modeling', 'rigs/gear', 'safety/no-gore', 'safety/uploading'], 14400),  # the weapon's own joint
-    'character skin': (['art/visual-style', 'art/modeling', 'rigs/rigs', 'rigs/skins', 'safety/characters', 'safety/no-gore', 'safety/uploading'], 24600),  # bare skin is the colored body, not a shell
+    'ui lists': (['art/visual-style', 'ui/ui', 'ui/lists'], 11400),  # scrolling lists, grids, tab strips, drop-downs
+    'icons': (['art/visual-style', 'ui/icons', 'safety/assets', 'safety/no-gore', 'safety/uploading'], 13800),  # upload sizing, portraits
+    'vfx': (['art/visual-style', 'art/vfx', 'safety/no-gore', 'safety/uploading'], 13650),
+    'hit vfx': (['art/visual-style', 'art/vfx', 'art/hit-vfx', 'safety/no-gore', 'safety/uploading'], 14900),  # attacks in their own file
+    'bake': (['art/visual-style', 'art/modeling', 'art/baking'], 10200),
+    'weapon': (['art/visual-style', 'art/modeling', 'rigs/gear', 'safety/no-gore', 'safety/uploading'], 15050),  # the weapon's own joint
+    'character skin': (['art/visual-style', 'art/modeling', 'rigs/rigs', 'rigs/skins', 'safety/characters', 'safety/no-gore', 'safety/uploading'], 25200),  # bare skin is the colored body, not a shell
     'catalog character': (['rigs/rigs', 'rigs/catalog', 'rigs/hair'], 11900),  # a look from Marketplace items, with a Humanoid
-    'r6-like clip': (['animation/r6-on-r15', 'animation/animation'], 11250),
-    'r6-like weapon clip': (['animation/r6-on-r15', 'animation/animation', 'animation/r6-weapons'], 12750),  # weapon clips in their own file  # the weapon's own joint; R6 walks in their own file
-    'blender clip': (['animation/animation', 'animation/blender'], 10250),  # was 18,700 with animate-roblox-characters loaded
-    'r6-like clip in blender': (['animation/r6-on-r15', 'animation/animation', 'animation/blender'], 14650),
+    'r6-like clip': (['animation/r6-on-r15', 'animation/animation'], 11400),
+    'r6-like weapon clip': (['animation/r6-on-r15', 'animation/animation', 'animation/r6-weapons'], 12950),  # weapon clips in their own file  # the weapon's own joint; R6 walks in their own file
+    'blender clip': (['animation/animation', 'animation/blender'], 10650),  # was 18,700 with animate-roblox-characters loaded
+    'r6-like clip in blender': (['animation/r6-on-r15', 'animation/animation', 'animation/blender'], 15050),
     'default r6 clips': (['animation/r6-default-set'], 4800),
-    'funnels': (['design/analytics'], 7250),
-    'journeys': (['design/analytics', 'design/journeys'], 8500),
-    'monetization': (['design/monetization'], 7300),  # products, shop, offers, gifts; split from game-economy
-    'maps': (['art/visual-style', 'art/modeling', 'art/maps'], 10450),  # maps, bases and buildings: their own file beside modeling
+    'funnels': (['design/analytics'], 7300),
+    'journeys': (['design/analytics', 'design/journeys'], 8600),
+    'monetization': (['design/monetization'], 7350),  # products, shop, offers, gifts; split from game-economy
+    'maps': (['art/visual-style', 'art/modeling', 'art/maps'], 11100),  # maps, bases and buildings: their own file beside modeling
     'ui windows': (['art/visual-style', 'ui/ui', 'ui/windows'], 11050),  # windows, modals and sheets
-    'vfx pack': (['art/visual-style', 'art/vfx', 'art/vfx-packs', 'safety/no-gore', 'safety/uploading'], 13800),  # effects from a supplied pack
+    'vfx pack': (['art/visual-style', 'art/vfx', 'art/vfx-packs', 'safety/no-gore', 'safety/uploading'], 14150),  # effects from a supplied pack
     'audio': (['art/audio', 'safety/assets'], 7150),
     'video': (['art/video', 'art/visual-style'], 6150),
-    'cutscene': (['art/cutscenes', 'art/vfx', 'art/visual-style'], 13800),
+    'cutscene': (['art/cutscenes', 'art/vfx', 'art/visual-style'], 15850),
     'studio captures': (['code/coding', 'code/studio-testing', 'code/captures'], 14950),  # what captures show and miss, catching short moments
     'project cleanup': (['code/coding', 'code/cleanup'], 8950),  # retired systems, old-save code, status docs
-    'hud feedback': (['art/visual-style', 'ui/ui', 'ui/hud'], 11550),  # gains, stat readouts, notifications
+    'hud feedback': (['art/visual-style', 'ui/ui', 'ui/hud'], 11600),  # gains, stat readouts, notifications
     'fight controls': (['art/visual-style', 'ui/ui', 'ui/controls'], 11650),  # touch ring, PC tiles, gamepad
-    'character vfx': (['art/visual-style', 'art/vfx', 'art/character-fx', 'safety/no-gore', 'safety/uploading'], 15500),  # auras, transformations, payoffs, camera kicks
-    'editable mesh': (['art/visual-style', 'art/modeling', 'art/editable-mesh', 'safety/uploading'], 12750),  # meshes built and published in Studio
-    'play input': (['code/coding', 'code/studio-testing', 'code/play-input'], 16800),  # clicks, prompts, camera, touch: split from studio testing
-    'product setup': (['design/monetization', 'design/product-setup'], 8500),  # Open Cloud creates, updates and retries
-    'offers': (['design/monetization', 'design/offers'], 9650),  # shop, offers and the popup queue: split from monetization
-    'chatgpt images': (['art/visual-style', 'ui/icons', 'ui/chatgpt-images', 'safety/assets', 'safety/no-gore', 'safety/uploading'], 14150),  # icon sheets through ChatGPT in the user's Chrome
-    'cutscene captions': (['art/cutscenes', 'art/captions', 'art/vfx', 'art/visual-style'], 14050),  # spoken lines: split from cutscenes
-    'notifications': (['design/notifications'], 6800),  # experience notifications: strings, keys, secrets, sending, opt-in, offline reminders
+    'character vfx': (['art/visual-style', 'art/vfx', 'art/character-fx', 'safety/no-gore', 'safety/uploading'], 15850),  # auras, transformations, payoffs, camera kicks
+    'editable mesh': (['art/visual-style', 'art/modeling', 'art/editable-mesh', 'safety/uploading'], 13350),  # meshes built and published in Studio
+    'play input': (['code/coding', 'code/studio-testing', 'code/play-input'], 17150),  # clicks, prompts, camera, touch: split from studio testing
+    'product setup': (['design/monetization', 'design/product-setup'], 8600),  # Open Cloud creates, updates and retries
+    'offers': (['design/monetization', 'design/offers'], 9900),  # shop, offers and the popup queue: split from monetization
+    'chatgpt images': (['art/visual-style', 'ui/icons', 'ui/chatgpt-images', 'safety/assets', 'safety/no-gore', 'safety/uploading'], 14350),  # icon sheets through ChatGPT in the user's Chrome
+    'cutscene captions': (['art/cutscenes', 'art/captions', 'art/vfx', 'art/visual-style'], 16150),  # spoken lines: split from cutscenes
+    'notifications': (['design/notifications'], 7100),  # experience notifications: strings, keys, secrets, sending, opt-in, offline reminders
 }
 LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
 

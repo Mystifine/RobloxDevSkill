@@ -11,6 +11,7 @@
 ## Shapes that read
 
 - **A small creature's feathered wing is an oval with a scalloped trailing edge,** not fanned feathers: five feather capsules fanned from the shoulder (with a covert lobe on top) read as a spread hand with fingers on six stylized pets in review renders, and still did with a web filling the fan to 62% of each feather's length. An oval wing body, a shoulder lobe, a row of round feather tips sunk a third into its lower edge and one longer primary at the tip read as wings at full size and at 128 px. Judge a wing by its silhouette at game distance.
+- **Seat small facial features on the shell by ray-casting along their normal,** after any scaling: eyes built at a spec point on a head later scaled 1.25 sat 0.09 studs under the skull (the shell hit at 0.21 to 0.25 along the eye's normal, the eye face at 0.16), and only a sliver showed in the render. Keep each 0.05 to 0.1 proud of the shell: the eye face moved to 0.33 with its normal turned forward read from the front and the quarter view.
 
 ## Import and clips
 

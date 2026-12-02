@@ -59,6 +59,8 @@ This is a rewrite into systems, not a copy of the scripts:
   - **Match the original** layout, sizes, colors, fonts and images: pass the parity and UIBounds checks (section 6), then delete the Studio GUI.
   - **Without a reactive framework,** the GUIs stay in Studio, and controllers find and drive them.
 
+- **A Studio-only test hook from the start:** a ServerStorage `BindableFunction`, created only when `RunService:IsStudio()`, whose `OnInvoke` gets, grants and teleports inside the live server. A Studio MCP call's own `require` gets fresh copies of the services, so Play tests need it ([studio-testing.md](studio-testing.md#studio-mcp-calls)).
+
 ## 5. Map ownership and switch over
 
 - **Map code only.** `default.project.json` maps the blueprint's code folders, the entry scripts and the packages. Declare each service with `$className` and child entries, never map a whole service with `$path`, so Rojo cannot delete its Studio content. A Studio-owned folder inside a mapped tree gets `$ignoreUnknownInstances: true`. Scripts, LocalScripts and ModuleScripts move to Rojo; every other instance stays in Studio, except GUIs rebuilt as components. A MeshPart model above all: live sync cannot set `MeshId`, and a binary save holds the mesh only in `MeshContent`, so Rojo's copy draws as boxes ([editable-mesh.md](../art/editable-mesh.md#under-rojo)).
