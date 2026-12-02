@@ -14,9 +14,9 @@ references/              read only when the route names them; each file serves o
   rigs/                  rigs (R15, R6, with a Humanoid or without, audits), catalog (a look from Marketplace items), skins (a modeled look), custom-creatures, hair, gear
   animation/             animation (clips, export, inspection), r6-on-r15, r6-ik, r6-default-set
   safety/                characters (all-ages), no-gore (uploads), stylized-violence (what players see), assets (Toolbox intake), uploading
-  design/                game-design, game-economy, incremental (rebirth and "+1" pacing), monetization (products, shop, offers, gifts), product-setup (passes and products created through Open Cloud), onboarding (tutorials), analytics (funnels, custom events, the 10 funnel slots, releases and reviews), journeys
+  design/                game-design, game-economy, incremental (rebirth and "+1" pacing), monetization (products, shop, offers, gifts), product-setup (passes and products created through Open Cloud), rewarded-ads (AdService rewards, ad buttons, Creator Hub ad settings), onboarding (tutorials), analytics (funnels, custom events, the 10 funnel slots, releases and reviews), journeys
   codex/                 handoff (Claude only)
-  learning/              learning (notes kept on the maintainer's machine), quality-update (turning them into skill changes)
+  learning/              learning (notes kept on the maintainer's machine), quality-update (the learning cycle: analyse, learn, re-shape, optimise, budgets)
 scripts/                 run, not read: Studio audits and helpers, Blender kits, upload tools, the Codex wrapper, learning notes
 assets/
   templates/             PROJECT_STRUCTURE (project blueprint), GAME_DESIGN_PLAN (written to a project's docs/game-design.md)
@@ -71,7 +71,7 @@ python scripts/learn.py on     # off stops new notes and keeps the ones there
 ```
 
 - **Taking notes:** when a task teaches the skill something, the agent writes a note in the [format](references/learning/learning.md) and [scripts/learn.py](scripts/learn.py) files it under `~/.roblox-dev/learning/notes` (`ROBLOX_DEV_LEARNING_HOME`). That is outside the skill's folder, which installs replace, and outside the system's temp folder, which gets cleaned.
-- **Using them:** now and then, ask the agent for a quality update. It reads the notes, proposes changes, applies what you approve under the [developing rules](docs/developing.md), and archives what it dealt with. The process is in [quality-update.md](references/learning/quality-update.md).
+- **Using them:** now and then, ask the agent for a quality update. It analyses the skill, learns the notes' lessons and researches the thin topics they reveal, proposes changes, applies what you approve (new references and sub-routes where tasks need them), compresses wording without losing a fact, raises the budgets the new knowledge needs, verifies, records and archives, all under the [developing rules](docs/developing.md). The process is in [quality-update.md](references/learning/quality-update.md).
 
 ## Related skills
 

@@ -11,12 +11,12 @@ One note at the end of a task, holding all its lessons, and only if a lesson is 
 | `preference` | The user said how they want something done, or turned down a result the skill allows |
 | `correction` | The user had to correct the result or the approach |
 | `skill-wrong` | A rule, value or script in the skill proved wrong or out of date |
-| `skill-gap` | The task needed knowledge or a script the skill lacks |
+| `skill-gap` | The task needed knowledge or a script the skill lacks, or that the agent found elsewhere (the engine, docs, the web, a screenshot of a dashboard), even when the task went well |
 | `routing` | The route loaded the wrong files, or the user's wording missed the route |
 | `platform-fact` | Testing showed how Roblox, Blender or a tool really behaves |
 | `technique` | An approach worked after the obvious one failed, and would work elsewhere |
 
-Write nothing for a routine success, a fact true of this project alone (it goes in the project's docs), or a guess. Word each lesson as the general rule for the class of thing (a held weapon, a spinning cut, a card grid), on the common topic most games share (animation, UI, effects, data, economy), never for the project's named item; give the project's own values only as evidence. A mistake that cost time is the most useful lesson: record what was done, how it went wrong and the sign that showed it, so the next agent on a similar task recognises it. A Codex handoff run records nothing; the agent reviewing it does.
+Write nothing for a routine success the skill fully covered, a fact true of this project alone (it goes in the project's docs), or a guess. Word each lesson as the general rule for the class of thing (a held weapon, a spinning cut, a card grid), on the common topic most games share (animation, UI, effects, data, economy), never for the project's named item; give the project's own values only as evidence. A mistake that cost time is the most useful lesson: record what was done, how it went wrong and the sign that showed it, so the next agent on a similar task recognises it. For knowledge found outside the skill, record what was found, where, and how it was confirmed (an API read from the engine, a dashboard seen in a screenshot), so the quality update can learn the topic in full. A Codex handoff run records nothing; the agent reviewing it does.
 
 ## The note
 

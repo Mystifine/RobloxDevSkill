@@ -2,7 +2,7 @@
 
 Products, prices, the shop, offers, gifts and purchase announcements. Currencies, pacing, odds maths and live ops are in [game-economy.md](game-economy.md). Results go in the plan's Monetization section ([assets/templates/GAME_DESIGN_PLAN.md](../../assets/templates/GAME_DESIGN_PLAN.md)). Where products stand, the shop, offers, the popup queue, the HUD's offer column and community rewards: [offers.md](offers.md). Creating, updating or checking passes and products on Roblox (Open Cloud calls, scopes, retries, place and universe ids): [product-setup.md](product-setup.md).
 
-Products: passes (permanent), developer products (repeatable), subscriptions, private servers, paid access, and rewarded video ads where the experience and player are eligible (`AdService`). Creator Rewards pay for engagement itself, so retention is revenue too.
+Products: passes (permanent), developer products (repeatable), subscriptions, private servers, paid access, and rewarded video ads where the experience and player are eligible (`AdService`: [rewarded-ads.md](rewarded-ads.md)). Creator Rewards pay for engagement itself, so retention is revenue too.
 
 **The rig decides one exchange rate:** the [U.S. 18+ DevEx rate](https://create.roblox.com/docs/production/monetization/18-plus-devex-rate) (purchases by age-verified U.S. adults) needs player characters to be R15, custom human-form with full articulation or non-human for all of active playtime, with R15 animation packs; a game where a player can spawn or switch into R6 at any point does not qualify. NPCs do not count.
 
