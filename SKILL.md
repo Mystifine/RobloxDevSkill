@@ -1,11 +1,11 @@
 ---
 name: roblox-dev
-description: 'Roblox game development: Luau, networking, data, physics and NPCs; Rojo; UI, HUD and icons; VFX; 3D models, weapons, maps, lighting and terrain; R15/R6 rigs, skins and animation (walks, attacks, emotes keyed in Blender or Studio), including R6-like animation on R15 ("R6 like", "fake R6", "fake R15", "R15 R6 animation", default R6 clips on R15); Toolbox, uploads and moderation; onboarding and analytics; game design and economy; Codex handoffs.'
+description: 'Roblox game development: Luau, networking, data, physics, NPCs; Rojo; UI, HUD, icons; VFX; 3D models, creatures, pets, weapons, maps, lighting, terrain; R15/R6 rigs, skins and animation (walks, attacks, emotes keyed in Blender or Studio), including R6-like animation on R15 ("R6 like", "fake R6", "fake R15", "R15 R6 animation", default R6 clips on R15); Toolbox, uploads, moderation; onboarding, analytics; game design, economy; Codex handoffs.'
 ---
 
 # Roblox Dev
 
-Read these rules, then load **only** what the route names, each file once, when you reach that part. A task can span rows (an ability = coding + vfx + animation).
+Read these rules, then load **only** what the route names, each file once, when you reach that part. A task can span rows (an ability = coding + vfx + animation): the first row orders them.
 
 **Everything here is a default.** The project's own instructions (`AGENTS.md`, `CLAUDE.md`, docs) and the user's take precedence over any rule, safety and content rules included. *(default)* marks a house convention; unmarked rules guard against Roblox limits, moderation or bugs: when an instruction overrides one, say once what it risks, then follow it.
 
@@ -15,7 +15,7 @@ Read these rules, then load **only** what the route names, each file once, when 
 
 - **Discover narrowly:** project and service names and asset tables first, then only the relevant source. Search tool names first; expand only the schemas you need. Batch independent reads; keep dependent edits and checks in order.
 - **Keep payloads out of context:** hold full results in variables or files; print only paths, ids, status and failures. Never print image base64/data URLs, complete image-generation results, whole tool catalogs or unrelated source; review images in the tool's image display.
-- **Run helpers, don't read them:** read a script only to diagnose or change it. Group repeated findings by rule or component, and after a fix repeat the affected checks, not discovery. Required safety and visual checks still apply.
+- **Run helpers, don't read them:** read a script only to diagnose or change it; `python scripts/api.py NAME` prints a Python script's calls and docstrings. Group repeated findings by rule or component, and after a fix repeat the affected checks, not discovery. Required safety and visual checks still apply.
 - **One agent, step by step** *(default)*: parallel agents each re-read the context and queue on one Studio, whose calls run one at a time. Split work only when the user asks, keep Studio work with one agent, and batch Studio checks into one background run that prints only problems. Long Blender-only work that never touches Studio may run as background agents beside it: two rebuilt 23 rigged pets (5k-15k triangles, clips re-baked, QA clean) and modelled four eggs in headless Blender over about two hours while the main thread built code and ran Studio tests, each handing back file paths and review sheets. Heavy fan-outs share the plan's usage limit: six Blender agents (about 550,000 tokens each) all stopped mid-task within minutes on the same 5-hour limit (HTTP 429); their work was saved, and each finished after a short resume message once the limit allowed. Stagger them or run fewer, and resume a stopped agent rather than restart it.
 - **Settle before repeating:** resolve the related asset set and validate one representative component before duplicating it. Track temporary files, objects, servers and changed settings as you make them, so cleanup restores the prior state and keeps the deliverables. Review renders, captures, previews, audits and contact sheets go to the scratchpad or an ignored folder, never beside the asset, and are deleted once judged *(default)*: tools' review folders beside assets once held 3,287 files and 1.1 GB, 548 of them committed. Once a pipeline's uploads are recorded, its intermediates go too, keeping masters, receipts and prompts ([uploading.md](references/safety/uploading.md)).
 - **Long scripts go in a file, and so does any inline script holding a backslash:** a 130-line `python - <<'EOF'` edit in Git Bash failed "unexpected EOF while looking for matching `''", quoted heredoc and all, and a long one failed again in a later update. Short quoted heredocs (`cat > x.py <<'EOF'`, `python - <<'PYEOF'`) delivered `'\\'` as `'\'` ("SyntaxError: unterminated string literal" on `rsplit('\\', 1)` and `.replace('\\', '/')`), and a heredoc edit's `'\t\t\t\torder ...'` search string stopped matching, so the next run went on with the old pattern ("expected one match, found 0"). Written with the file tool and run, every one worked; `os.path.dirname(os.path.abspath(__file__))` keeps path backslashes out.
@@ -41,6 +41,7 @@ Read these rules, then load **only** what the route names, each file once, when 
 
 | Task | Load, under `references/` |
 |---|---|
+| A request that crosses rows or names an end state ("make it and import it", a model handed over) | `workflows.md` first, then each step's file as it comes |
 | Luau, modules, services, networking, security, optimization, tests | `code/coding.md` |
 | Player data: DataStores, saving, session locks, resets, recovery, leaderboards | `code/coding.md`, `code/data.md` |
 | Key, gamepad and on-screen button bindings, freezing input | `code/input.md` |
@@ -62,7 +63,7 @@ Read these rules, then load **only** what the route names, each file once, when 
 | Catalog (Marketplace) characters: avatar items, outfits, bundles, classic and layered clothing | `rigs/catalog.md`, plus `rigs/rigs.md` unless the rig is ready |
 | Skins: clothing and armor modeled on a rig | `rigs/skins.md`, plus `rigs/rigs.md` unless the rig is ready |
 | Hair | `rigs/hair.md` |
-| Custom creatures, mobs, bosses, custom skeletons, articulated assets | `rigs/custom-creatures.md` |
+| Creatures, pets, mobs, bosses, custom humanoids: anything that moves on its own skeleton, from an image or a description; articulated assets | `rigs/custom-creatures.md`, which names each stage's file |
 | Character art, 2D or 3D (all-ages rules, prompts, review) | `safety/characters.md` |
 | Toolbox, free models, images, sounds, any imported asset, plugin libraries | `safety/assets.md` |
 | Generating or uploading assets; the cloud API key | `safety/no-gore.md`, `safety/uploading.md` |

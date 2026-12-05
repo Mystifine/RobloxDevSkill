@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 import math
+import os
 import sys
 import tempfile
 import unittest
@@ -92,6 +93,20 @@ class Rbxanim(unittest.TestCase):
             path = self.write(folder, frames, {'Markers': {'Hit': 0.2}, 'Loop': False, 'Feet': {}, 'Rest': {}})
             self.assertEqual(ci.sidecar(path)['Markers'], {'Hit': 0.2})
             self.assertEqual(ci.sidecar(Path(folder) / 'Other.rbxanim'), {})
+
+    def test_a_clip_is_saved_in_a_clips_folder_beside_it_or_in_its_own(self):
+        self.assertEqual(ci.out_dir('work/Hop.clip.json'), Path('work/clips'))
+        self.assertEqual(ci.out_dir('work/clips/Hop.clip.json'), Path('work/clips'), 'not clips/clips')
+        self.assertEqual(ci.out_dir('work/Clips/Hop.clip.json'), Path('work/Clips'))
+        self.assertEqual(ci.out_dir('work/clips/Hop.clip.json', 'elsewhere'), Path('elsewhere'))
+        with tempfile.TemporaryDirectory() as folder:  # a bare file name, run from inside a folder named clips
+            inside, was = Path(folder) / 'clips', os.getcwd()
+            inside.mkdir()
+            os.chdir(inside)
+            try:
+                self.assertEqual(ci.out_dir('Hop.clip.json'), Path('.'))
+            finally:
+                os.chdir(was)
 
     def test_a_long_string_never_closes_early(self):
         for text in ('plain', 'has ]] inside', 'has ]=] and ]==] too'):

@@ -8,6 +8,7 @@
 --                              missing markers, a marker away from the tip's fastest moment, the tip under the floor)
 --   sheet(rig, clip, options)  one picture: the key poses side by side in rows (side and front) with motion trails;
 --                              returns the legend and the camera position to pass to screen_capture
+--   soles(rig, feet)           the Soles option measured at rest, for feet whose joint sits above the floor (a creature's ankles)
 --   closeLoop / snapKeys / setMarker   repairs on an editable KeyframeSequence; audit again afterwards
 --   clear()                    removes the sheet and restores the camera
 --
@@ -26,7 +27,7 @@ export type Options = {
 	Fps: number?, -- key grid to check (default 60; a project may author some rigs at 30)
 	Feet: { string }?, -- parts or bones that plant (default R15/R6 feet; custom rigs: names with Foot, Paw, Hoof or Toe)
 	Soles: { [string]: Vector3 }?, -- per foot, the point that touches the floor in that foot's own frame, for a joint above the
-	-- sole (a creature's ankle bone): measure at rest, foot.WorldCFrame:PointToObjectSpace(the sole's lowest point)
+	-- sole (a creature's ankle bone): Inspector.soles(rig, feet) measures them at rest
 	Tip: string?, -- attachment, part or bone whose path times the swing (default RightGripAttachment when present)
 	Markers: { string }?, -- markers the clip must have; the first is compared with the tip's fastest moment
 	Ignore: { string }?, -- rules to skip, say { "end-offset" } for a death or knockback clip
@@ -1353,6 +1354,25 @@ function Inspector.sheet(rig: Model, clip: any, options: SheetOptions?): { Legen
 	return result :: any
 end
 
+-- Each foot's contact point for the Soles option: the floor straight below it as the rig stands at rest, in the foot's own
+-- frame, the floor being the bottom of the rig's lowest visible part. For feet whose joint sits above the sole.
+function Inspector.soles(rig: Model, feet: { string }): { [string]: Vector3 }
+	local ground = math.huge
+	for _, part in rig:GetDescendants() do
+		if part:IsA("BasePart") and part.Transparency < 1 then
+			ground = math.min(ground, bottom(part.CFrame, part.Size))
+		end
+	end
+	local soles: { [string]: Vector3 } = {}
+	for _, item in rig:GetDescendants() do
+		if table.find(feet, item.Name) and (item:IsA("Bone") or item:IsA("BasePart")) then
+			local at = if item:IsA("Bone") then item.WorldCFrame else (item :: BasePart).CFrame
+			soles[item.Name] = at:PointToObjectSpace(Vector3.new(at.Position.X, ground, at.Position.Z))
+		end
+	end
+	return soles
+end
+
 -- Removes the sheet and restores the camera's field of view.
 function Inspector.clear()
 	local folder = workspace:FindFirstChild(HOLD)
@@ -1413,12 +1433,15 @@ function Inspector.snapKeys(sequence: KeyframeSequence, fps: number?): string
 	return string.format("%d keys moved onto %d fps%s", moved, rate, if #clashes > 0 then "; left (frame taken): " .. table.concat(clashes, ", ") else "")
 end
 
--- Puts the marker `name` at `time` (one only: older ones of that name are removed), on a keyframe there or a new empty one.
-function Inspector.setMarker(sequence: KeyframeSequence, name: string, time: number): string
-	for _, keyframe in ordered(sequence) do
-		for _, marker in keyframe:GetMarkers() do
-			if marker.Name == name then
-				marker:Destroy()
+-- Puts the marker `name` at `time`, on a keyframe there or a new empty one. One only: older ones of that name are removed,
+-- unless `keep` is true (a marker that repeats: a Footstep on every touchdown).
+function Inspector.setMarker(sequence: KeyframeSequence, name: string, time: number, keep: boolean?): string
+	if not keep then
+		for _, keyframe in ordered(sequence) do
+			for _, marker in keyframe:GetMarkers() do
+				if marker.Name == name then
+					marker:Destroy()
+				end
 			end
 		end
 	end

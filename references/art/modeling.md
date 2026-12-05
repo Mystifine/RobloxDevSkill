@@ -1,6 +1,6 @@
 # Modeling
 
-Maps, bases, buildings and plot structures add [maps.md](maps.md).
+Maps, bases, buildings and plot structures add [maps.md](maps.md). A creature, pet, mob, boss or custom humanoid (anything that moves on its own skeleton), asked for from an image or a description, is built through [custom-creatures.md](../rigs/custom-creatures.md)'s pipeline, which replaces this file's Workflow for it.
 
 ## Budgets
 
@@ -10,6 +10,7 @@ Maps, bases, buildings and plot structures add [maps.md](maps.md).
   - **Spend it on form you can see:** a bevel on every hard edge, curves with no visible facets, a blade's real grind and fuller, a grip's wraps, the shaping of a guard and pommel, rivets, engraving and panel lines, a gun's machined parts. Never reach the count by subdividing flat faces or with hidden or interior geometry. If the detail runs out first, the design needs more detail.
   - **High quality means it holds up filling the screen:** crisp shading, its own materials and map, and every rule below (folds, z-fighting, normals, UVs). Review it close up and in the hand, not only at gameplay distance.
   - Optimization never takes a weapon under the band. A weapon that already exists (the project's, or from the Toolbox) keeps its mesh: state its count rather than calling it on budget. An explicit request for something else, such as a deliberately low-poly look, wins.
+- **A creature on its own skeleton has a ceiling of 19,000 triangles** *(default)*, and its count comes from what a player can see at its size, not from the ceiling ([custom-creatures.md](../rigs/custom-creatures.md)).
 - Count triangles on the evaluated mesh (modifiers applied, after triangulation), per mesh object.
 - Fewer materials and meshes means fewer draw calls: merge parts that share a material and never move independently.
 

@@ -210,6 +210,43 @@ local ok, failure = pcall(function()
 	check(angle(CFrame.identity, p.Hip.CFrame) < 0.01, "deltas: a still parent stays at identity")
 	check(p.Lid and math.abs(angle(CFrame.identity, p.Lid.CFrame) - 30) < 0.01, "deltas: a Motor6D part is posed as its joint")
 
+	-- soles: a clip's own contact points (creature_clips' Feet), for a leg whose sole is not straight under its joint
+	local function legged(place)
+		local made = own(Instance.new("Model"))
+		local part = Instance.new("Part")
+		part.Name = "RootPart"
+		part.Size = Vector3.new(1, 1, 1)
+		part.Anchored = true
+		part.CFrame = place
+		part.Parent = made
+		made.PrimaryPart = part
+		local parent = part
+		for _, row in { { "Hip", Vector3.new(0, 2, 0) }, { "Knee", Vector3.new(0, -1, 0) }, { "Foot", Vector3.new(-0.6, -0.8, -0.3) } } do
+			local bone = Instance.new("Bone")
+			bone.Name = row[1]
+			bone.CFrame = CFrame.new(row[2])
+			bone.Parent = parent
+			parent = bone
+		end
+		made.Parent = game.ServerStorage
+		return made
+	end
+	-- Blender (x, y, z) is Roblox (-x, z, y): the foot's joint at Roblox (-0.6, 0.2, -0.3), its contact out at (-0.9, 0, -0.8)
+	local slanted = {
+		Rest = { Hip = { head = { 0, 0, 2 } }, Knee = { head = { 0, 0, 1 } }, Foot = { head = { 0.6, -0.3, 0.2 } } },
+		Feet = { Foot = { 0.9, -0.8, 0 }, Claw = { 1, 1, 0 } },
+	}
+	local inFoot = Vector3.new(-0.3, -0.2, -0.5)
+	for label, place in { ["as built"] = CFrame.identity, ["moved and turned"] = CFrame.new(10, 5, -4) * CFrame.Angles(0, math.rad(90), 0) } do
+		local stood = legged(place)
+		local soles = Import.soles(stood, slanted)
+		check(soles.Foot ~= nil and (soles.Foot - inFoot).Magnitude < 1e-4, "soles: the clip's contact in the foot's own frame, " .. label)
+		check(soles.Claw == nil, "soles: a foot the rig lacks is left out, " .. label)
+		local straight = Inspector.soles(stood, { "Foot" }).Foot
+		check((straight - inFoot).Magnitude > 0.5 and math.abs(straight.X) < 1e-4 and math.abs(straight.Z) < 1e-4, "soles: the floor straight below the joint is another point, " .. label)
+	end
+	check(next(Import.soles(legged(CFrame.identity), { Rest = slanted.Rest })) == nil, "soles: a clip that names no feet gives none")
+
 	-- AnimationInspector Soles: a paw bone a stud above its sole
 	local creature = own(Instance.new("Model"))
 	local body = Instance.new("Part")
@@ -244,6 +281,10 @@ local ok, failure = pcall(function()
 	local with = Inspector.audit(creature, still, { Feet = { "Paw" }, Soles = { Paw = Vector3.new(0, -1, 0) } }).Text
 	check(string.find(without, "[float]", 1, true) ~= nil, "Soles: without them the paw hovers")
 	check(string.find(with, "[float]", 1, true) == nil and string.find(with, "Feet: planted", 1, true) ~= nil, "Soles: with them the paw stands on the floor")
+	local measured = Inspector.soles(creature, { "Paw" })
+	check(measured.Paw ~= nil and (measured.Paw - Vector3.new(0, -1, 0)).Magnitude < 1e-4, "soles: the floor straight below the paw, in its own frame")
+	local same = Inspector.audit(creature, still, { Feet = { "Paw" }, Soles = measured }).Text
+	check(string.find(same, "[float]", 1, true) == nil and string.find(same, "Feet: planted", 1, true) ~= nil, "soles: measured ones plant the paw too")
 end)
 for _, item in temporary do
 	item:Destroy()

@@ -15,6 +15,11 @@
 --       A joint's Transform undoes its parent's delta and applies its own in its rest frame, so no bone roll or axis
 --       convention has to match. Bones that Roblox's importer turned into MeshParts on Motor6Ds (a bone named like a mesh
 --       object) are posed as those joints, at Part0.CFrame * C0.
+--   soles(rig, data) -> { [string]: Vector3 }
+--       the clip's own floor contacts (data.Feet: the last bone of each limb that plants and where its sole stands at rest,
+--       in the clip's space, as creature_clips saves them), each in its bone's frame: AnimationInspector's Soles option. A
+--       leg whose last bone ends at its contact (a spider's, a bird's toe) has no sole straight under its joint, which is
+--       all AnimationInspector.soles can assume. The rig must stand at rest.
 --
 -- data: decoded JSON. options: Name, Loop, Priority, Parent. Markers: AnimationInspector.setMarker.
 
@@ -147,14 +152,19 @@ local function vector(t: { number }): Vector3
 	return Vector3.new(t[1], t[2], t[3])
 end
 
-function ClipImport.deltas(rig: Model, data: any, options: Options?): (KeyframeSequence, number)
+local function bonesOf(rig: Model): { [string]: Bone }
 	local bones: { [string]: Bone } = {}
 	for _, item in rig:GetDescendants() do
 		if item:IsA("Bone") then
 			bones[item.Name] = item
 		end
 	end
-	-- the Blender -> Roblox map: of the 24 proper signed axis permutations, the one that lays the rest heads on the bones
+	return bones
+end
+
+-- The Blender -> Roblox map of a deltas clip on this rig: of the 24 proper signed axis permutations, the one that lays the
+-- rest heads on the bones, and how far the worst head lands (studs).
+local function fit(bones: { [string]: Bone }, data: any): (CFrame, number)
 	local axes = { Vector3.xAxis, Vector3.yAxis, Vector3.zAxis }
 	local best, worst = CFrame.identity, math.huge
 	for i = 1, 3 do
@@ -194,6 +204,25 @@ function ClipImport.deltas(rig: Model, data: any, options: Options?): (KeyframeS
 		end
 	end
 	assert(worst < math.huge, "no bone of the clip is on this rig")
+	return best, worst
+end
+
+function ClipImport.soles(rig: Model, data: any): { [string]: Vector3 }
+	local bones = bonesOf(rig)
+	local map = fit(bones, data)
+	local soles: { [string]: Vector3 } = {}
+	for name, point in data.Feet or {} do
+		local bone = bones[name]
+		if bone then
+			soles[name] = bone.WorldCFrame:PointToObjectSpace(map * vector(point))
+		end
+	end
+	return soles
+end
+
+function ClipImport.deltas(rig: Model, data: any, options: Options?): (KeyframeSequence, number)
+	local bones = bonesOf(rig)
+	local best, worst = fit(bones, data)
 	local inverse = best:Inverse()
 	local rest: { [string]: CFrame } = {}
 	local motors: { [Instance]: { BasePart } } = {}
