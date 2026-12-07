@@ -42,9 +42,11 @@ class Reviewing(unittest.TestCase):
         Path(self.file).write_bytes(b'sound')
         self.manifest = os.path.join(self.folder.name, 'assets.json')
 
-    def run_upload(self, api, timeout='300'):
+    def run_upload(self, api, timeout='300', new=None, printed=None):
         argv = ['upload_asset.py', self.file, '--user', '1', '--manifest', self.manifest, '--timeout', timeout]
-        printed = io.StringIO()
+        if new if new is not None else not os.path.exists(self.manifest):
+            argv.append('--new-manifest')
+        printed = printed or io.StringIO()
         with mock.patch.object(ua, 'call', api), mock.patch.object(ua, 'read_key', return_value='key'), mock.patch.object(ua.time, 'sleep'), \
                 mock.patch.object(sys, 'argv', argv), contextlib.redirect_stdout(printed):
             code = ua.main()
@@ -77,6 +79,39 @@ class Reviewing(unittest.TestCase):
         code, _ = self.run_upload(FakeApi('Rejected'))
         self.assertEqual(code, 2)
         self.assertFalse(os.path.exists(self.manifest))
+
+    def test_a_manifest_that_is_not_found_stops_before_anything_is_sent(self):
+        api = FakeApi('Approved')
+        with self.assertRaises(SystemExit) as stop:
+            self.run_upload(api, new=False)
+        self.assertIn('not found', str(stop.exception.code))
+        self.assertEqual(api.posts, 0)
+
+    def test_the_id_is_kept_when_printing_it_fails(self):
+        class Gone(io.StringIO):
+            def write(self, text):
+                raise BrokenPipeError
+
+        with self.assertRaises(BrokenPipeError):
+            self.run_upload(FakeApi('Approved'), printed=Gone())
+        self.assertEqual(self.saved()['assetId'], '123')
+
+    def test_a_write_keeps_entries_another_run_added(self):
+        Path(self.manifest).write_text(json.dumps({'other': {'assetId': '9', 'sha256': 'x', 'moderation': 'Approved'}}), encoding='utf-8')
+        api = FakeApi('Approved')
+        real_upload = ua.upload
+
+        def meanwhile(a, path):
+            # (another run on the same manifest finishes while this one waits)
+            data = json.loads(Path(self.manifest).read_text(encoding='utf-8'))
+            data['late'] = {'assetId': '7', 'sha256': 'y', 'moderation': 'Approved'}
+            Path(self.manifest).write_text(json.dumps(data), encoding='utf-8')
+            return real_upload(a, path)
+
+        with mock.patch.object(ua, 'upload', meanwhile):
+            self.assertEqual(self.run_upload(api)[0], 0)
+        kept = json.loads(Path(self.manifest).read_text(encoding='utf-8'))
+        self.assertEqual(set(kept), {'other', 'late', 'track'})
 
     def test_a_failed_read_is_not_a_verdict(self):
         def refused(*_):

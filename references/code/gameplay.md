@@ -37,6 +37,10 @@
 
 - **A bot that steers the result** (an assisted win, a match kept close) plans over the moves still legal, never from a fixed script of round results: where moves are spent or limited, a scripted lose, win, win meets a player choice it has no legal answer to. A bounded minimax on the server, over every remaining player choice with at least one legal reply to each, kept the planned result on all 22,752 paths of a three-round card game with no 3-0; varying which close sequence it prefers stops matches looking alike. A choice the bot has already shown the player stays as shown.
 
+## Proximity collecting and ambient creatures
+
+For an auto-collect field (items gathered by standing near them) or client-drawn creatures that wander, flee and return, read [ambient.md](ambient.md).
+
 ## Playing animations in game
 
 - **Land a hit's damage on the clip's `Hit` marker, on the server,** and flash the target from the client's own blow: damage dealt when the swing request arrived brought the flinch, number and sound a round trip after the click, about 0.2 s before the blade got there; on the marker, the flash showed at 0.217 s and the number at 0.29-0.32 s.

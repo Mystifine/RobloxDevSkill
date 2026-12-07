@@ -35,6 +35,8 @@ The mood of a place: maps built per [modeling.md](modeling.md) get their look he
 - Terrain for organic ground: `Terrain:FillBlock`, `FillBall`, `FillCylinder`, `FillWedge` and `ReplaceMaterial`; `ReadVoxels`/`WriteVoxels` for generated terrain (in the serial phase, never desynchronized). Water: `WaterColor`, `WaterTransparency`, `WaterWaveSize`, `WaterWaveSpeed`, `WaterReflectance`.
 - Write big generated terrain in chunks and yield between them.
 - Custom materials: a `MaterialVariant` under `MaterialService` overrides a base material by name place-wide or per part (`BasePart.MaterialVariant`). Its texture maps are uploads, so keep variants few and send them through the upload gate.
+  - **Game scripts cannot write one:** a builder creating `MaterialService.Studs` at require time threw "The current thread cannot write 'BaseMaterial' (lacking capability Plugin)" in Play and failed every service requiring it; Edit (plugin context) wrote it fine. Author it as place content: in the Rojo project (Rojo 7.7.1 emits `BaseMaterial` as a token and `ColorMapContent`, `NormalMapContent` and `RoughnessMapContent` from `ColorMap`, `NormalMap` and `RoughnessMap` strings) and in the Edit build; at runtime only check that it exists.
+  - **Preview its maps from uploaded ids:** `Content.fromObject(EditableImage)` in `ColorMapContent` and `NormalMapContent` drew plain plastic in Edit; the same maps uploaded with `CreateAssetAsync` (Image) and set as `rbxassetid` strings drew at once once moderation said Approved (the variant recreated so it fetched them fresh). `CreateEditableImageAsync` on the id returned 256 x 256 while `PreloadAsync` said Failure.
 
 ## Check
 

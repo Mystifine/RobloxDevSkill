@@ -1,0 +1,16 @@
+# Proximity collecting and ambient creatures
+
+Read from [gameplay.md](gameplay.md) when a system gathers items near the player over time, or when the client draws creatures that wander, flee and return.
+
+## Proximity auto-collect
+
+- **The server counts the time; the client draws it by the same shared rule module:** a 10 Hz `Heartbeat` tick per player adds 0.1 s to each node inside radius + reach (flat distance, `|dy| <= 9` studs), resets a node the player leaves and awards at 2.5 s. A long frame counts as one tick, so a stalled server never gives out time it did not see. The client's bar waits at empty for the award and restarts after 1.2 s if none comes; the existing award event clears it, so no new remote is needed. Measured: nothing awarded at 1.5 s, one item at 3.1 s; with a level 4 magnet a node 19 studs away was harvested and the drawn ring measured 18.0 studs. 245 nodes x players at 10 Hz is negligible.
+
+## Ambient creatures drawn by the client
+
+For cosmetic actors on seeded routes (every client computes the same position from a server seed and the clock):
+- **Flee faster than a character walks, then go back:** within 20 studs of the player they run straight away at 21 studs/s (characters walk at 16), trying turns of ±35, ±70 and ±110 degrees when a step is blocked; beyond 34 studs they walk back to where the route has reached by now, so the schedule never teleports them. Measured while chasing: the gap went 15, 16, 18, 20, 21 studs over 1.5 s (about 6.3 studs per 0.3 s). Cap the walk clip's playback at 2.6x ground speed so legs never blur.
+- **Bound flight by what the player can see stop it, never by the spawn region:** steps checked "still inside my habitat rectangle" plus a ground raycast, and habitats were named sub-areas of a map, so a chased animal ran to an invisible line and slid along it; the owner read it as "bounded by their zone box" and dropped sub-area habitats. Keep spawn regions (where to roll) apart from movement bounds (the map's walkable ground, outside the village, plots and water, roads allowed): a chase then went 95.3 studs across a border that had been 24 studs away.
+- **Ease the drawn heading and commit to a flight line:** facing set straight from each frame's chosen direction alternated ±35 degree turns frame to frame when the straight-away step was blocked, and the actors visibly spun ("rotate really quickly"). Turn a drawn yaw toward the wanted one along the shortest signed angle at 620 degrees/s while fleeing (300 otherwise), and keep a chosen line for 0.45 s while it still points away (dot > 0.2): a 180 degree about-turn then spans about 0.3 s (yaw -90, -157, 141, 90 at 0.1 s steps).
+- **Startle before the run** *(default)*: 0.6 s facing the player, a 1.6-stud sine hop over 0.34 s and a "!" label, with no repeat within 4 s.
+- **A hopping gait needs a mover that advances only between take-off and landing** (not yet built or measured): a keyed hop of 30 frames at 60 per second, made for 8 studs/s, keeps its hind feet planted for about 12 of the 30 frames, so a steady 8 studs/s slides them about 1.6 studs a cycle. Put `Takeoff` and `Footstep` markers on the clip (both fired 4 times in 2 s in Play) and move the root on them.

@@ -21,7 +21,7 @@ class UploadBatchTests(unittest.TestCase):
             sent.append(os.path.basename(path))
             code = results.get(os.path.basename(path), 0)
             return code, {'assetId': '1', 'moderation': 'Approved' if code == 0 else 'Rejected'}
-        argv = ['upload_asset.py', *files, '--group', '1', '--manifest', str(manifest)]
+        argv = ['upload_asset.py', *files, '--group', '1', '--manifest', str(manifest)] + ([] if manifest.exists() else ['--new-manifest'])
         with patch.object(sys, 'argv', argv), patch.object(upload_asset, 'upload', fake), contextlib.redirect_stdout(io.StringIO()):
             return upload_asset.main()
 

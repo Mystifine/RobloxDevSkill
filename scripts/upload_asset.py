@@ -1,6 +1,6 @@
 """Upload one file through Open Cloud (references/safety/uploading.md) and wait for moderation.
 
-  python upload_asset.py FILE [FILE ...] (--group ID | --user ID) [--manifest assets.json] [--type Decal|Model|Audio|Animation] [--name NAME]
+  python upload_asset.py FILE [FILE ...] (--group ID | --user ID) [--manifest assets.json [--new-manifest]] [--type Decal|Model|Audio|Animation] [--name NAME]
                          [--description TEXT] [--env-file .env] [--key-var ROBLOX_CLOUD_API_KEY] [--timeout 300] [--dry-run]
 
 Prints one JSON line a file: assetId, assetType, displayName, moderation (Approved, Rejected, ...) and the operation id.
@@ -14,7 +14,10 @@ at once, with no retry: stop all uploads, tell the user, and never switch key or
 
 - Several files go in order and stop at the first that is not approved, so nothing more is sent after a rejection.
 - --manifest keeps each file's result by its stem with its hash: a file already approved at the same hash is reused, not resent, so a
-  batch can be rerun after any change. It holds ids only, never the key.
+  batch can be rerun after any change. It holds ids only, never the key. A manifest that is not found stops the run before anything is
+  sent (a mistyped name or another working folder would otherwise upload the whole batch again), unless --new-manifest says nothing
+  was published yet. Each id is written to it before a word is printed (a print can fail: BrokenPipeError, UnicodeEncodeError), and
+  each write reads the file again, so two runs on one manifest keep each other's entries.
 
 - The creator is the experience's owner (references/safety/uploading.md says how to find it).
 - The key comes from the environment (--key-var) or the --env-file (KEY=VALUE lines) and is never printed.
@@ -129,10 +132,15 @@ def main():
     ap.add_argument('--timeout', type=float, default=300)
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--manifest', help='JSON of results by file stem: what is approved at the same hash is reused')
+    ap.add_argument('--new-manifest', action='store_true', help='start --manifest: nothing in this batch was published before')
     a = ap.parse_args()
     if len(a.file) > 1 and a.name:
         ap.error('--name goes with one file')
-    done = json.load(open(a.manifest, encoding='utf-8')) if a.manifest and os.path.exists(a.manifest) else {}
+    if a.new_manifest and not a.manifest:
+        ap.error('--new-manifest goes with --manifest')
+    if a.manifest and not os.path.exists(a.manifest) and not a.new_manifest and not a.dry_run:
+        sys.exit(f'manifest {a.manifest} not found: give the existing one, or --new-manifest if nothing here was published')
+    done = read_manifest(a.manifest)
     for path in a.file:
         stem = os.path.splitext(os.path.basename(path))[0]
         with open(path, 'rb') as f:
@@ -145,17 +153,27 @@ def main():
             # (sent already: ask again, never send it twice)
             state = settle(read_key(a.key_var, a.env_file), entry.get('assetId'), entry['moderation'], time.time() + a.timeout)
             record = {k: v for k, v in entry.items() if k != 'sha256'} | {'moderation': state}
-            print(json.dumps(record))
             code = status(state)
         else:
             code, record = upload(a, path)
         if record and record.get('assetId') and code in (0, 3) and a.manifest and not a.dry_run:
-            done[stem] = {**record, 'sha256': sha}
+            # (the id first: once printed and lost, it would exist only at Roblox)
+            done = read_manifest(a.manifest) | {stem: {**record, 'sha256': sha}}
             with open(a.manifest, 'w', encoding='utf-8') as f:
                 json.dump(done, f, indent=2)
+        if record:
+            print(json.dumps(record))
         if code:
             return code
     return 0
+
+
+def read_manifest(path):
+    """The manifest as it is on disk now ({} when there is none yet)."""
+    if not path or not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
 
 
 def upload(a, path):
@@ -186,7 +204,6 @@ def upload(a, path):
             state = settle(key, r.get('assetId'), r.get('moderationResult', {}).get('moderationState'), end)
             record = {'assetId': r.get('assetId'), 'assetType': r.get('assetType'), 'displayName': r.get('displayName'),
                       'moderation': state, 'operation': op_id, 'error': res.get('error')}
-            print(json.dumps(record))
             return status(state), record
         time.sleep(3)
     print(json.dumps({'operation': op_id, 'moderation': 'pending', 'poll': f'{API}/operations/{op_id}'}))
