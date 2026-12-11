@@ -8,7 +8,8 @@ A request names what is handed over, the end state wanted, and a few settings. `
 2. **Say the step list in one line before starting,** with the end state: "spec, build, compare, clips, final mesh, clips, Studio preview; no upload".
 3. **Load a step's file when you reach it, not before.** A step is done when its gate passes, and a gate is a script's result or a named check, never one look at a render.
 4. **Stop at the end state asked for:** source files only (Blender, code on disk); in Studio with nothing uploaded (a preview, a play test); or published (assets uploaded, ids recorded), which always needs the owner's go-ahead ([uploading.md](safety/uploading.md)). Report which was reached and what was not verified.
-5. **What else the request names is a setting of the step that owns it,** never another path: a frame rate or a speed belongs to the clips, a triangle ceiling to the model, a palette to the style.
+5. **Install art before anything that copies it, and rebuild the copies when art lands later:** a map generator copied template models (eggs, arm displays, a stall) from `ReplicatedStorage.Assets` into the saved map and fell back to part stand-ins without a warning. The worlds were built (z-fight 0) before the eggs and arms were installed, so 6 pedestals and 39 arm pads kept their stand-ins while z-fight 0, 191 of 191 specs and an egg check that looked at `Assets`, not the map, all passed. The sign: the map's stand held `Egg` as a Part while `Assets.Eggs` held the Model. Check that a built map uses every template `Assets` has, with no fallback where a template exists.
+6. **What else the request names is a setting of the step that owns it,** never another path: a frame rate or a speed belongs to the clips, a triangle ceiling to the model, a palette to the style.
 
 ## Paths
 

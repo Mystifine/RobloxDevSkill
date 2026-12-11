@@ -6,6 +6,7 @@ Code that saves, loads or resets player data, read with [coding.md](coding.md): 
 
 - Budget DataStore calls, save on `PlayerRemoving` + `BindToClose` + interval, use `UpdateAsync` for read-modify-write, retry with backoff, session-lock, never yield inside critical sections without a guard.
 - **Limits** ([Creator Hub](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits)): store names, keys and scopes up to 50 characters; a value up to 4,194,304 characters of serialized JSON (measure with `HttpService:JSONEncode`); per server about 60 + 40 per player reads and writes a minute (ordered writes 30 + 5); 4 MB of writes per key a minute; queues of 30 per request type whose overflow is dropped (errors 301-306). Check `DataStoreService:GetRequestBudgetForRequestType` before bulk work.
+- **Saves that do not survive a rejoin in Studio: read the output for `StudioAccessToApisNotAllowed` before touching code.** With it, the save library fell back to a memory-only session and wrote nothing. The fix is Game Settings > Security > Enable Studio Access to API Services; a developer panel that shows the save mode (stored or memory-only) makes it visible.
 - An `UpdateAsync` transform can run more than once and must not yield; return nil to cancel the write. `BindToClose` gets about 30 seconds for the final saves.
 
 ## Releases, resets and old saves
